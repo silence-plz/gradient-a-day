@@ -26,8 +26,8 @@ ideas:
 - Step 2. Pass each [ENT] representation through a feedforward network; for each candidate text span, concatenate its start and end word vectors and pass them through another feedforward network.
 - Step 3. Score each span/type pair with a dot product and sigmoid, then select the highest-scoring valid spans.
 takeaways:
-- A discriminative model can handle a non-fixed set of entity types by matching span embeddings to type embeddings instead of using a fixed-label decision head.
-- Entity type shuffling and dropping are simple data augmentation techniques that help the model generalize across different type prompts.
+- Match span and type embeddings for discriminative NER with flexible labels.
+- Shuffle and drop entity types to improve generalization.
 notes:
 - Training data is Pile-NER, built by Zhou et al. from Pile passages annotated with ChatGPT for open-ended entity spans and types. Biomedical NER datasets appear in zero-shot evaluation, not as the main training corpus.
 - Training augmentation, step 1. Add negative entity type prompts sampled from other examples in the batch; the source data contains only types present in each passage.

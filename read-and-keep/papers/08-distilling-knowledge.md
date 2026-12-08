@@ -22,9 +22,9 @@ ideas:
 - The teacher's relative probabilities for incorrect classes reveal class similarities often called dark knowledge; one-hot hard labels do not carry this information.
 - Apply a higher softmax temperature to both teacher and student during distillation to expose the smaller probabilities, then use temperature 1 for student inference.
 takeaways:
-- Multiply the soft-target loss by T² because its gradients shrink approximately as 1/T² at high temperature.
-- Dark knowledge lies in the teacher's probabilities for classes beyond the correct answer.
-- Combine the losses as L = (1 − α) L_hard + α T² L_soft, with the hard loss at temperature 1 and the soft loss at temperature T.
+- Scale soft loss by T² to offset shrinking gradients.
+- Teacher probabilities for wrong classes carry dark knowledge.
+- Blend losses as (1 − α) L_hard + α T² L_soft.
 notes:
 - Temperature-scaled softmax is p_i(T) = exp(z_i/T) / sum_j exp(z_j/T). Higher T softens the distribution and exposes relative probabilities; as T approaches zero it concentrates on the highest-logit class. For very small students, the paper finds intermediate temperatures can work best.
 - L_hard is cross-entropy against the true label using student probabilities at T = 1. L_soft is cross-entropy against the teacher's softened distribution using teacher and student probabilities at the same T. The paper describes weighting these losses; α is a convenient notation for the soft-loss weight.

@@ -50,6 +50,8 @@ notes:
 - Make `notes` the useful reading view: roughly three or four concise bullets covering what the paper presents—the core idea, method/data, architecture or training setup, and findings. These appear in the paper dialog under “Key ideas & findings.”
 - Preserve the distinction even when the two sections overlap: `notes` explains the paper; `takeaways` records what the user wants to remember from it.
 - Use `ideas` for the paper's main concepts and technical presentation; use `notes` for concise supporting details and findings. Both appear in the detail dialog.
+- Use `**bold**` sparingly to emphasize a key phrase in dialog lists. Wrap equations in `\( ... \)` for inline math or `\[ ... \]` for display math.
+- Indent a `notes` list item by two spaces to make it a subpoint of the preceding note, for example a step under a shared training method.
 - Prefer precise statements over vague praise. Include concrete signals, losses, datasets, model components, or evaluation findings when they are central to the paper.
 - Do not invent claims. If a detail comes from the user's recollection rather than the paper, verify it or phrase it as an interpretation.
 

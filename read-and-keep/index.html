@@ -6,6 +6,9 @@
     <meta name="description" content="A simple index of papers, ideas, and notes to keep." />
     <title>Read &amp; keep — Paper index</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
   </head>
   <body>
     <main class="sheet">
@@ -69,17 +72,21 @@
           <button class="close-button" id="close-dialog" type="button" aria-label="Close paper note">×</button>
         </div>
         <div class="dialog-body">
-          <p class="dialog-kicker" id="dialog-kicker"></p>
+          <div class="dialog-meta" id="dialog-kicker"></div>
           <h2 id="dialog-title"></h2>
           <a class="dialog-link" id="dialog-link" href="#" target="_blank" rel="noreferrer">Open actual paper ↗</a>
-          <section class="dialog-notes-section">
-            <h3>Key ideas &amp; findings</h3>
+          <section class="dialog-ideas-section" aria-labelledby="dialog-ideas-title">
+            <h3 id="dialog-ideas-title">Core ideas</h3>
+            <div id="dialog-ideas"></div>
+          </section>
+          <section class="dialog-notes-section" aria-labelledby="dialog-notes-title">
+            <h3 id="dialog-notes-title">Details &amp; findings</h3>
             <div id="dialog-notes"></div>
           </section>
         </div>
       </div>
     </dialog>
 
-    <script src="app.js?v=8"></script>
+    <script defer src="app.js?v=9"></script>
   </body>
 </html>

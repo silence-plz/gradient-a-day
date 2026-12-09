@@ -5,6 +5,7 @@ const closeButton = document.querySelector('#close-dialog');
 const dialogKicker = document.querySelector('#dialog-kicker');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogLink = document.querySelector('#dialog-link');
+const dialogIdeas = document.querySelector('#dialog-ideas');
 const dialogNotes = document.querySelector('#dialog-notes');
 const searchInput = document.querySelector('#paper-search');
 const filterStatus = document.querySelector('#filter-status');
@@ -34,9 +35,17 @@ function parseFrontMatter(markdown) {
   const meta = {};
   let activeList = null;
   match[1].split('\n').forEach(line => {
-    const listItem = line.match(/^\s*-\s+(.+)$/);
+    const listItem = line.match(/^(\s*)-\s+(.+)$/);
     if (listItem && activeList) {
-      meta[activeList].push(listItem[1].trim());
+      const [, indent, value] = listItem;
+      const items = meta[activeList];
+      if (indent && activeList === 'notes' && items.length) {
+        const last = items.length - 1;
+        if (typeof items[last] === 'string') items[last] = { text: items[last], children: [] };
+        items[last].children.push(value.trim());
+      } else {
+        items.push(value.trim());
+      }
       return;
     }
 
@@ -54,8 +63,25 @@ function parseFrontMatter(markdown) {
   return { meta, body: (match[2] || '').trim() };
 }
 
-function listMarkup(items = []) {
-  return `<ul>${items.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`;
+function formatInline(value = '') {
+  return escapeHtml(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+}
+
+function listMarkup(items = [], nested = false) {
+  return `<ul${nested ? ' class="sublist"' : ''}>${items.map(item => typeof item === 'string'
+    ? `<li>${formatInline(item)}</li>`
+    : `<li>${formatInline(item.text)}${listMarkup(item.children, true)}</li>`).join('')}</ul>`;
+}
+
+function renderMath(element) {
+  if (typeof window.renderMathInElement !== 'function') return;
+  window.renderMathInElement(element, {
+    delimiters: [
+      { left: '\\[', right: '\\]', display: true },
+      { left: '\\(', right: '\\)', display: false }
+    ],
+    throwOnError: false
+  });
 }
 
 function renderRows(papers) {
@@ -140,11 +166,13 @@ async function loadPapers() {
 function openPaper(id) {
   const paper = paperById.get(id);
   if (!paper) return;
-  dialogKicker.textContent = `${paper.index} · ${formatPaperDate(paper.date)} · ${paper.category} · ${paper.authors} · ${paper.year}`;
+  dialogKicker.innerHTML = `<span class="dialog-meta-item dialog-meta-index">${escapeHtml(paper.index)}</span><span class="dialog-meta-item">${escapeHtml(paper.category)}</span><span class="dialog-meta-item">Added ${escapeHtml(formatPaperDate(paper.date))}</span><span class="dialog-meta-authors">${escapeHtml(paper.authors)} · ${escapeHtml(paper.year)}</span>`;
   dialogTitle.textContent = paper.title;
   dialogLink.href = paper.url;
-  const detailedNotes = [...new Set([...(paper.ideas || []), ...(paper.notes || [])].filter(Boolean))];
-  dialogNotes.innerHTML = listMarkup(detailedNotes);
+  dialogIdeas.innerHTML = listMarkup((paper.ideas || []).filter(Boolean));
+  dialogNotes.innerHTML = listMarkup((paper.notes || []).filter(Boolean));
+  renderMath(dialogIdeas);
+  renderMath(dialogNotes);
   dialog.showModal();
   requestAnimationFrame(() => dialog.classList.add('is-open'));
 }

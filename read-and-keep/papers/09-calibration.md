@@ -34,5 +34,5 @@ notes:
 - Calibration is measured with reliability diagrams and ECE, which compares average confidence with accuracy in confidence bins.
 - Deeper and wider ResNets became more accurate but more miscalibrated; batch normalization showed a similar accuracy/calibration tradeoff in a ConvNet. Stronger weight decay improved calibration, though the best setting for accuracy differed.
 - Calibration methods are fitted after training on a held-out validation set. Histogram binning and isotonic regression remap probabilities; Platt scaling transforms logits, while matrix scaling is a multiclass extension.
-- Temperature scaling fits one positive scalar T by minimizing validation negative log likelihood, then predicts with softmax(logits / T). Dividing every logit by the same positive T preserves the argmax, so class predictions and accuracy stay fixed while confidence changes.
+- **Temperature scaling** fits one positive scalar \(T\) by minimizing validation negative log likelihood, then predicts with \(\operatorname{softmax}(z/T)\). Dividing every logit by the same positive \(T\) preserves the argmax, so class predictions and accuracy stay fixed while confidence changes.
 ---

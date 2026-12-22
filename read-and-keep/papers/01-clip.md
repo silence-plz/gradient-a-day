@@ -15,8 +15,8 @@ keywords:
 - zero-shot classification
 - prompt ensembling
 takeaways:
-- Text encoder size mattered less than image encoder size.
-- Larger batches provide more in-batch negatives.
+- Performance was more sensitive to text encoder capacity
+- Neg Sampling is integral part of CLIP
 ---
 
 ## Key ideas & findings
@@ -50,4 +50,4 @@ takeaways:
 
 - **Longer text:** [Long-CLIP](https://arxiv.org/abs/2403.15378) extends CLIP's text input.
 - **Robustness:** [Data Determines Distributional Robustness](https://arxiv.org/abs/2205.01397) identifies training-data diversity as the main factor.
-- **Compositionality:** [TripletCLIP](https://papers.neurips.cc/paper_files/paper/2024/file/39781da4b5d05bc2908ce08e43bc6404-Paper-Conference.pdf) adds synthetic hard negatives; [CLIC](https://proceedings.neurips.cc/paper_files/paper/2025/hash/526bed91b080ef0cf7f23747215e6353-Abstract-Conference.html) fine-tunes with related image-caption pairs.
+- **Compositionality:** [TripletCLIP](https://papers.neurips.cc/paper_files/paper/2024/file/39781da4b5d05bc2908ce08e43bc6404-Paper-Conference.pdf) adds synthetic hard negatives; [Compositional Awareness](https://proceedings.neurips.cc/paper_files/paper/2025/hash/526bed91b080ef0cf7f23747215e6353-Abstract-Conference.html) fine-tunes with related image-caption pairs.

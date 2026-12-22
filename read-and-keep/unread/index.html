@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Reading queue from the Read & Keep notes." />
+    <title>Reading queue — Read &amp; keep</title>
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="page-header">
+        <div class="header-row">
+          <div class="header-title-block">
+            <a class="back-link" href="../">← Read &amp; keep</a>
+            <h1>Reading queue</h1>
+            <p class="subtitle">Papers linked from your notes that are waiting to be read.</p>
+          </div>
+          <code class="address">/read-and-keep/unread</code>
+        </div>
+      </header>
+
+      <section class="unread-section" aria-labelledby="unread-title">
+        <div class="table-toolbar">
+          <div class="table-toolbar-heading">
+          <h2 id="unread-title">Reading queue</h2>
+            <span id="unread-count">Loading…</span>
+          </div>
+        </div>
+        <div class="unread-table-scroll">
+          <table class="unread-table">
+            <caption class="sr-only">Reading queue grouped by the Read &amp; Keep paper that linked to each paper</caption>
+            <thead>
+              <tr><th scope="col">From</th><th scope="col">Reading queue</th></tr>
+            </thead>
+            <tbody id="unread-list">
+              <tr><td colspan="2" class="loading-cell">Loading linked papers…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+    <script defer src="app.js"></script>
+  </body>
+</html>

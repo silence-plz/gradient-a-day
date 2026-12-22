@@ -212,6 +212,8 @@ async function loadPapers() {
     }));
     allPapers.sort((a, b) => Number(b.index) - Number(a.index));
     renderRows(allPapers);
+    const requestedPaper = new URLSearchParams(window.location.search).get('paper');
+    if (requestedPaper) openPaper(requestedPaper);
   } catch (error) {
     paperCount.textContent = 'Paper index unavailable';
     rows.innerHTML = '<tr><td colspan="4" class="loading-cell"><strong>Could not load the Markdown paper files.</strong><br>Check that the local server is running and that the URL is <code>/read-and-keep/</code>.</td></tr>';

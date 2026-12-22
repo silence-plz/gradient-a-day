@@ -96,24 +96,21 @@ li:last-child { margin-bottom: 0; }
 .dialog-meta-authors { flex-basis: 100%; margin-top: 2px; color: #586773; }
 .dialog-body h2 { max-width: 760px; margin: 0; color: var(--blue-dark); font-family: var(--display); font-size: clamp(30px, 3.4vw, 40px); font-weight: 400; letter-spacing: -.04em; line-height: 1.12; text-wrap: balance; }
 .dialog-link { margin-top: 17px; border-bottom: 1px solid #b7cedf; padding-bottom: 3px; font-size: 13px; font-weight: 600; }
-.dialog-ideas-section { margin-top: 30px; padding: 23px 26px 25px; border-left: 3px solid #6c9bbb; border-radius: 0 8px 8px 0; background: #f4f8fb; }
-.dialog-ideas-section h3, .dialog-notes-section h3 { margin: 0 0 17px; color: #52616e; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-.dialog-ideas-section ul, .dialog-notes-section ul { max-width: 72ch; }
-.dialog-ideas-section li, .dialog-notes-section li { margin-bottom: 15px; padding-left: 20px; color: #273844; font-size: 15px; line-height: 1.62; }
-.dialog-ideas-section strong, .dialog-notes-section strong { color: #173f61; font-weight: 700; }
-.dialog-ideas-section .katex, .dialog-notes-section .katex { color: #173f61; font-size: 1.03em; }
-.dialog-ideas-section .katex-display, .dialog-notes-section .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; text-align: left; }
-.dialog-ideas-section li::before, .dialog-notes-section li::before { top: .72em; width: 6px; height: 6px; border-radius: 50%; }
-.dialog-ideas-section li:last-child, .dialog-notes-section li:last-child { margin-bottom: 0; }
-.dialog-notes-section { margin-top: 31px; padding-top: 25px; border-top: 1px solid var(--line); }
-.dialog-notes-section #dialog-notes > ul > li { margin-bottom: 0; padding-top: 15px; padding-bottom: 15px; border-bottom: 1px solid #e4e9ed; }
-.dialog-notes-section #dialog-notes > ul > li::before { top: calc(15px + .72em); background: var(--warm); }
-.dialog-notes-section #dialog-notes > ul > li:first-child { padding-top: 0; }
-.dialog-notes-section #dialog-notes > ul > li:first-child::before { top: .72em; }
-.dialog-notes-section #dialog-notes > ul > li:last-child { padding-bottom: 0; border-bottom: 0; }
-.dialog-notes-section .sublist { margin: 10px 0 0 3px; padding-left: 17px; border-left: 1px solid #d4dfe7; }
-.dialog-notes-section .sublist li { margin: 0 0 8px; padding: 0 0 0 17px; border: 0; color: #465867; font-size: 14px; }
-.dialog-notes-section .sublist li::before { top: .73em; width: 4px; height: 4px; background: #7f98aa; }
+.dialog-paper-section { margin-top: 30px; padding-top: 25px; border-top: 1px solid var(--line); }
+.dialog-paper-section:first-child { padding: 23px 26px 25px; border-top: 0; border-left: 3px solid #6c9bbb; border-radius: 0 8px 8px 0; background: #f4f8fb; }
+.dialog-paper-section h3 { margin: 0 0 17px; color: #52616e; font-size: 12px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.dialog-paper-subsection { margin-top: 24px; }
+.dialog-paper-subsection:first-of-type { margin-top: 0; }
+.dialog-paper-subsection h4 { margin: 0 0 12px; color: var(--blue-dark); font-size: 15px; }
+.dialog-paper-section p, .dialog-paper-section li { max-width: 72ch; color: #273844; font-size: 15px; line-height: 1.62; }
+.dialog-paper-section p { margin: 0 0 14px; }
+.dialog-paper-section ul { margin: 0 0 14px; }
+.dialog-paper-section li { margin-bottom: 11px; padding-left: 20px; }
+.dialog-paper-section li::before { top: .72em; width: 6px; height: 6px; border-radius: 50%; }
+.dialog-paper-section strong { color: #173f61; font-weight: 700; }
+.dialog-paper-section a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.dialog-paper-section .katex { color: #173f61; font-size: 1.03em; }
+.dialog-paper-section .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; text-align: left; }
 
 @keyframes sheet-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -146,7 +143,7 @@ li:last-child { margin-bottom: 0; }
   .paper-dialog { width: calc(100% - 20px); max-height: 94vh; max-height: 94dvh; }
   .dialog-topline { padding-left: 20px; }
   .dialog-body { padding: 24px 20px 30px; }
-  .dialog-ideas-section { margin-top: 25px; padding: 20px; }
-  .dialog-notes-section { margin-top: 25px; padding-top: 22px; }
-  .dialog-ideas-section li, .dialog-notes-section li { font-size: 14px; line-height: 1.58; }
+  .dialog-paper-section { margin-top: 25px; padding-top: 22px; }
+  .dialog-paper-section:first-child { padding: 20px; }
+  .dialog-paper-section p, .dialog-paper-section li { font-size: 14px; line-height: 1.58; }
 }

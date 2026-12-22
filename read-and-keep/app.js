@@ -5,8 +5,7 @@ const closeButton = document.querySelector('#close-dialog');
 const dialogKicker = document.querySelector('#dialog-kicker');
 const dialogTitle = document.querySelector('#dialog-title');
 const dialogLink = document.querySelector('#dialog-link');
-const dialogIdeas = document.querySelector('#dialog-ideas');
-const dialogNotes = document.querySelector('#dialog-notes');
+const dialogSections = document.querySelector('#dialog-sections');
 const searchInput = document.querySelector('#paper-search');
 const filterStatus = document.querySelector('#filter-status');
 const paperById = new Map();
@@ -37,22 +36,16 @@ function parseFrontMatter(markdown) {
   match[1].split('\n').forEach(line => {
     const listItem = line.match(/^(\s*)-\s+(.+)$/);
     if (listItem && activeList) {
-      const [, indent, value] = listItem;
+      const [, , value] = listItem;
       const items = meta[activeList];
-      if (indent && activeList === 'notes' && items.length) {
-        const last = items.length - 1;
-        if (typeof items[last] === 'string') items[last] = { text: items[last], children: [] };
-        items[last].children.push(value.trim());
-      } else {
-        items.push(value.trim());
-      }
+      items.push(value.trim());
       return;
     }
 
     const field = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
     if (!field) return;
     const [, key, rawValue] = field;
-    if (key === 'ideas' || key === 'takeaways' || key === 'notes' || key === 'keywords') {
+    if (key === 'takeaways' || key === 'keywords') {
       meta[key] = [];
       activeList = key;
     } else {
@@ -60,17 +53,78 @@ function parseFrontMatter(markdown) {
       activeList = null;
     }
   });
-  return { meta, body: (match[2] || '').trim() };
+  return { meta, body: markdown.slice(match[0].length).trim() };
 }
 
 function formatInline(value = '') {
-  return escapeHtml(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  return escapeHtml(value)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1 ↗</a>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
 }
 
-function listMarkup(items = [], nested = false) {
-  return `<ul${nested ? ' class="sublist"' : ''}>${items.map(item => typeof item === 'string'
-    ? `<li>${formatInline(item)}</li>`
-    : `<li>${formatInline(item.text)}${listMarkup(item.children, true)}</li>`).join('')}</ul>`;
+function listMarkup(items = []) {
+  return `<ul>${items.map(item => `<li>${formatInline(item)}</li>`).join('')}</ul>`;
+}
+
+function renderPaperBody(markdown = '') {
+  const lines = markdown.split('\n');
+  let html = '';
+  let listOpen = false;
+  let sectionOpen = false;
+  let subsectionOpen = false;
+  let paragraph = [];
+
+  const closeParagraph = () => {
+    if (paragraph.length) html += `<p>${formatInline(paragraph.join(' '))}</p>`;
+    paragraph = [];
+  };
+  const closeList = () => {
+    if (listOpen) html += '</ul>';
+    listOpen = false;
+  };
+  const closeSubsection = () => {
+    closeParagraph();
+    closeList();
+    if (subsectionOpen) html += '</div>';
+    subsectionOpen = false;
+  };
+  const closeSection = () => {
+    closeSubsection();
+    if (sectionOpen) html += '</section>';
+    sectionOpen = false;
+  };
+
+  for (const line of lines) {
+    const section = line.match(/^##\s+(.+)$/);
+    const subsection = line.match(/^###\s+(.+)$/);
+    const bullet = line.match(/^\s*-\s+(.+)$/);
+    if (section) {
+      closeSection();
+      html += `<section class="dialog-paper-section"><h3>${escapeHtml(section[1])}</h3>`;
+      sectionOpen = true;
+    } else if (subsection) {
+      if (!sectionOpen) {
+        html += '<section class="dialog-paper-section">';
+        sectionOpen = true;
+      }
+      closeSubsection();
+      html += `<div class="dialog-paper-subsection"><h4>${escapeHtml(subsection[1])}</h4>`;
+      subsectionOpen = true;
+    } else if (bullet) {
+      closeParagraph();
+      if (!listOpen) html += '<ul>';
+      listOpen = true;
+      html += `<li>${formatInline(bullet[1])}</li>`;
+    } else if (!line.trim()) {
+      closeParagraph();
+      closeList();
+    } else {
+      closeList();
+      paragraph.push(line.trim());
+    }
+  }
+  closeSection();
+  return html;
 }
 
 function renderMath(element) {
@@ -90,7 +144,7 @@ function renderRows(papers) {
     <td>
       <div class="paper-heading">
         <span class="row-number">${escapeHtml(paper.index)}</span>
-        <button class="paper-title" type="button" data-paper-id="${escapeHtml(paper.id)}">${escapeHtml(paper.title)}</button>
+        <button class="paper-title" type="button" data-paper-id="${escapeHtml(paper.id)}">${escapeHtml(paper.short_title || paper.title)}</button>
       </div>
       <div class="paper-meta-row">
         <a class="paper-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noreferrer">Open actual paper ↗</a>
@@ -100,7 +154,9 @@ function renderRows(papers) {
     <td class="date-cell"><time datetime="${escapeHtml(paper.date)}">${escapeHtml(formatPaperDate(paper.date))}</time></td>
     <td class="category-cell"><span class="category-label">${escapeHtml(paper.category)}</span></td>
     <td class="takeaways">${listMarkup(paper.takeaways)}</td>
-  </tr>`).join('') : '<tr><td colspan="4" class="empty-filter-cell"><strong>No papers match these filters.</strong><br>Try a different title or clear the filters.</td></tr>';
+  </tr>`).join('') : allPapers.length
+    ? '<tr><td colspan="4" class="empty-filter-cell"><strong>No papers match this search.</strong><br>Try a different title or clear the search.</td></tr>'
+    : '<tr><td colspan="4" class="empty-filter-cell"><strong>No papers yet.</strong><br>New paper notes will appear here.</td></tr>';
   papers.forEach(paper => paperById.set(paper.id, paper));
   const total = allPapers.length;
   paperCount.textContent = papers.length === total
@@ -124,7 +180,7 @@ function clearFilters() {
 }
 
 function searchableText(paper) {
-  return [paper.title, paper.category, paper.authors, ...(paper.keywords || [])]
+  return [paper.title, paper.short_title, paper.category, paper.authors, ...(paper.keywords || [])]
     .filter(Boolean)
     .join(' ')
     .toLocaleLowerCase();
@@ -152,7 +208,7 @@ async function loadPapers() {
       const response = await fetch(new URL(file, papersUrl), { cache: 'no-store' });
       if (!response.ok) throw new Error(`Could not load ${file}`);
       const parsed = parseFrontMatter(await response.text());
-      return { ...parsed.meta, id: file };
+      return { ...parsed.meta, body: parsed.body, id: file };
     }));
     allPapers.sort((a, b) => Number(b.index) - Number(a.index));
     renderRows(allPapers);
@@ -169,10 +225,8 @@ function openPaper(id) {
   dialogKicker.innerHTML = `<span class="dialog-meta-item dialog-meta-index">${escapeHtml(paper.index)}</span><span class="dialog-meta-item">${escapeHtml(paper.category)}</span><span class="dialog-meta-item">Added ${escapeHtml(formatPaperDate(paper.date))}</span><span class="dialog-meta-authors">${escapeHtml(paper.authors)} · ${escapeHtml(paper.year)}</span>`;
   dialogTitle.textContent = paper.title;
   dialogLink.href = paper.url;
-  dialogIdeas.innerHTML = listMarkup((paper.ideas || []).filter(Boolean));
-  dialogNotes.innerHTML = listMarkup((paper.notes || []).filter(Boolean));
-  renderMath(dialogIdeas);
-  renderMath(dialogNotes);
+  dialogSections.innerHTML = renderPaperBody(paper.body);
+  renderMath(dialogSections);
   dialog.showModal();
   requestAnimationFrame(() => dialog.classList.add('is-open'));
 }

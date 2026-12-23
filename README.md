@@ -4,19 +4,17 @@ Read something. Keep the idea. Share the good parts.
 
 Gradient a day is a tiny personal newsletter built from Markdown notes—a place to keep learning resources and share the ideas worth passing on.
 
-- **Brief** — short paper summaries.
-- **Lab** — experiments, code, and deeper explanations.
+Every note can be as short or as deep as it needs to be. Add banners, code, equations, and the full explanation in one place.
 
 ## Add a note
 
-Create a file in `notes/brief/` or `notes/lab/`:
+Create a Markdown file anywhere under `notes/`:
 
 ```md
 ---
 title: A clear title
 date: 2026-10-15
 topic: embeddings
-mode: brief
 author: Paper authors
 summary: One short line for the homepage.
 ---

@@ -1,9 +1,5 @@
 {
   "files": [
-    "lab/2026-10-23-online-softmax-flash-attention.md",
-    "brief/2026-10-20-vit.md",
-    "lab/2026-10-15-gradient-accumulation.md",
-    "brief/2026-10-15-jina-embeddings-v3.md",
-    "brief/2026-10-15-clip-by-openai.md"
+    "2026-12-23-mini-clip-backpropagation.md"
   ]
 }

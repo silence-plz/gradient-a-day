@@ -12,7 +12,7 @@
         svg: { fontCache: 'global' }
       };
     </script>
-    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onload="window.MathJax.typesetPromise?.([document.getElementById('notes')])"></script>
   </head>
   <body>
     <main class="paper">
@@ -32,10 +32,6 @@
           <span class="filter-label">Topic:</span>
           <div class="filter-menu" id="topic-pills" aria-label="Topics"></div>
         </div>
-        <div class="filter-block">
-          <span class="filter-label">Mode:</span>
-          <div class="filter-menu" id="mode-pills" aria-label="Modes"></div>
-        </div>
       </section>
 
       <section class="notes" id="notes" aria-live="polite"></section>
@@ -48,6 +44,6 @@
         <!-- <p class="inspiration-note">Inspired by <a href="https://tdd.cat/" target="_blank" rel="noreferrer">tdd.cat</a></p> -->
       </footer>
     </main>
-    <script src="app.js"></script>
+    <script src="app.js?v=miniclip-1"></script>
   </body>
 </html>

@@ -1,4 +1,4 @@
-const state = { topics:[], mode:'brief', notes:[], detail:null };
+const state = { topics:[], notes:[], detail:null };
 const $ = (selector) => document.querySelector(selector);
 const dateText = new Intl.DateTimeFormat('en-US', { weekday:'long', month:'long', day:'numeric', year:'numeric' }).format(new Date());
 $('#edition-date').textContent = dateText;
@@ -26,6 +26,16 @@ function renderMarkdown(markdown) {
   let code = null;
   let codeLanguage = '';
   let math = null;
+  let table = [];
+
+  const flushTable = () => {
+    if (table.length > 1) {
+      const rows = table.filter(line => !/^\|?[\s|:-]+\|?$/.test(line));
+      const cells = line => line.trim().replace(/^\||\|$/g, '').split(/\s+\|\s+/);
+      output.push(`<div class="table-scroll"><table>${rows.map((row, index) => `<tr>${cells(row).map(cell => `<${index ? 'td' : 'th'}>${inlineMarkdown(cell)}</${index ? 'td' : 'th'}>`).join('')}</tr>`).join('')}</table></div>`);
+    } else if (table.length) paragraph.push(table[0]);
+    table = [];
+  };
 
   const flushParagraph = () => {
     if (paragraph.length) output.push(`<p>${inlineMarkdown(paragraph.join(' '))}</p>`);
@@ -38,6 +48,13 @@ function renderMarkdown(markdown) {
   };
 
   lines.forEach(line => {
+    if (code === null && line.trim().startsWith('|')) { flushParagraph(); flushList(); table.push(line); return; }
+    if (code === null) flushTable();
+    if (code === null && line.trim().startsWith('\\[')) {
+      flushParagraph(); flushList();
+      output.push(`<div class="equation">${line.trim()}</div>`);
+      return;
+    }
     if (line.trim().startsWith('```')) {
       if (code === null) { flushParagraph(); flushList(); code = []; codeLanguage = line.trim().slice(3).trim().toLowerCase(); }
       else { output.push(renderCodeBlock(code.join('\n'), codeLanguage)); code = null; codeLanguage = ''; }
@@ -60,6 +77,7 @@ function renderMarkdown(markdown) {
   });
   if (code !== null) output.push(renderCodeBlock(code.join('\n'), codeLanguage));
   if (math !== null) output.push(renderMathBlock(math.join('\n')));
+  flushTable();
   flushParagraph();
   flushList();
   return output.join('');
@@ -131,15 +149,12 @@ function inlineMarkdown(text) {
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
-    .replace(/@@MATH_(\d+)@@/g, (_, index) => renderMathExpression(mathParts[Number(index)].slice(2, -2)));
+    .replace(/@@MATH_(\d+)@@/g, (_, index) => mathParts[Number(index)]);
 }
 
 function escapeHtml(text) { return text.replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[character])); }
 
 function renderSource(note) {
-  if (note.mode === 'lab') {
-    return note.url ? `<a href="${escapeHtml(note.url)}" target="_blank" rel="noreferrer">GitHub ↗</a>` : '';
-  }
   if (!note.source) return '';
   return note.url
     ? `<a href="${escapeHtml(note.url)}" target="_blank" rel="noreferrer">${escapeHtml(note.source)} ↗</a>`
@@ -147,29 +162,23 @@ function renderSource(note) {
 }
 
 function renderTopicPills() {
-  const modeNotes = state.notes.filter(note => state.mode === 'All' || note.mode === state.mode);
-  const topics = [...new Set(modeNotes.map(note => String(note.topic || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  const topics = [...new Set(state.notes.map(note => String(note.topic || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   state.topics = state.topics.filter(topic => topics.includes(topic));
   const selection = state.topics.length ? state.topics.join(', ') : 'All';
   $('#topic-pills').innerHTML = `<button class="filter-toggle" type="button" data-filter-toggle aria-haspopup="true" aria-expanded="false">${escapeHtml(selection)} <span aria-hidden="true">⌄</span></button><div class="filter-options"><button class="pill ${state.topics.length ? '' : 'active'}" data-topic-all>All</button>${topics.map(topic => `<button class="pill ${state.topics.includes(topic) ? 'active' : ''}" data-topic="${escapeHtml(topic)}">${escapeHtml(topic)}</button>`).join('')}</div>`;
 }
 
-function renderModePills() {
-  const modes = [...new Set(state.notes.map(note => String(note.mode || '').trim()).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  if (!modes.includes(state.mode)) state.mode = modes.includes('brief') ? 'brief' : modes[0] || '';
-  $('#mode-pills').innerHTML = `<button class="filter-toggle" type="button" data-filter-toggle aria-haspopup="true" aria-expanded="false">${escapeHtml(state.mode)} <span aria-hidden="true">⌄</span></button><div class="filter-options">${modes.map(mode => `<button class="pill ${state.mode === mode ? 'active' : ''}" data-mode="${escapeHtml(mode)}">${escapeHtml(mode)}</button>`).join('')}</div>`;
-}
-
 function render() {
   if (state.detail) { renderDetail(state.detail); return; }
-  const visible = state.notes.filter(note => (!state.topics.length || state.topics.includes(note.topic)) && (state.mode === 'All' || note.mode === state.mode));
+  const visible = state.notes.filter(note => !state.topics.length || state.topics.includes(note.topic));
   $('#empty-state').hidden = visible.length !== 0;
   const noteCard = (note, featured = false) => `<article class="note ${featured ? 'top-note' : ''} ${featured && !note.image ? 'text-only-note' : ''}">
     ${featured && !state.topics.length ? '<span class="top-label">• Recent note</span>' : ''}
-    <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.mode === 'lab' ? '' : ` · ${escapeHtml(note.author)}`}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
-    <h2>${note.mode === 'lab' ? `<a href="?note=${encodeURIComponent(note.file)}">${escapeHtml(note.title)}</a>` : escapeHtml(note.title)}</h2>
+    <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.author ? ` · ${escapeHtml(note.author)}` : ''}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
+    <h2><a href="?note=${encodeURIComponent(note.file)}">${escapeHtml(note.title)}</a></h2>
     ${note.image ? `<img class="note-banner" src="${escapeHtml(note.image)}" alt="${escapeHtml(note.title)}" />` : ''}
-    <div class="note-body">${renderMarkdown(note.mode === 'lab' ? (note.summary || note.body.split(/\n\s*\n/)[0]) : note.body)}</div>
+    <div class="note-body">${renderMarkdown(note.summary || note.body.split(/\n\s*\n/)[0])}</div>
+    <a class="read-note" href="?note=${encodeURIComponent(note.file)}">Read the full article <span aria-hidden="true">↗</span></a>
   </article>`;
   if (!visible.length) { $('#notes').innerHTML = ''; return; }
   const columnCount = window.innerWidth <= 700 ? 1 : window.innerWidth <= 980 ? 2 : 3;
@@ -183,11 +192,16 @@ function renderDetail(note) {
   $('#empty-state').hidden = true;
   $('#notes').innerHTML = `<article class="full-note">
     <a class="back-link" href="index.html">← Back to notes</a>
-    <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.mode === 'lab' ? '' : ` · ${escapeHtml(note.author)}`}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
+    <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.author ? ` · ${escapeHtml(note.author)}` : ''}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
     <h2>${escapeHtml(note.title)}</h2>
     ${note.image ? `<img class="note-banner" src="${escapeHtml(note.image)}" alt="${escapeHtml(note.title)}" />` : ''}
     <div class="note-body">${renderMarkdown(note.body)}</div>
   </article>`;
+  typesetMath();
+}
+
+function typesetMath() {
+  if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([$('#notes')]);
 }
 
 async function loadNotes() {
@@ -200,7 +214,6 @@ async function loadNotes() {
     }));
     state.notes.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
     renderTopicPills();
-    renderModePills();
   } catch (error) {
     $('#notes').innerHTML = '<section class="empty-state"><p>Notes could not be loaded. Run <code>node build.mjs</code> once, then open the site from a local server.</p></section>';
   }
@@ -208,9 +221,7 @@ async function loadNotes() {
   const detailNote = state.notes.find(note => note.file === requestedNote);
   if (detailNote) {
     state.detail = detailNote;
-    state.mode = detailNote.mode || state.mode;
     state.topics = detailNote.topic ? [detailNote.topic] : [];
-    renderModePills();
     renderTopicPills();
     renderDetail(detailNote);
   }
@@ -228,7 +239,7 @@ document.addEventListener('click', (event) => {
   }
   const action = event.target.closest('[data-action]')?.dataset.action;
   if (action === 'theme') document.body.classList.toggle('night');
-  if (action === 'home') { state.detail = null; state.topics = []; state.mode = 'brief'; history.replaceState({}, '', 'index.html'); renderTopicPills(); document.querySelectorAll('[data-topic]').forEach(p => p.classList.remove('active')); document.querySelectorAll('[data-mode]').forEach(p => p.classList.toggle('active', p.dataset.mode === 'brief')); render(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  if (action === 'home') { state.detail = null; state.topics = []; history.replaceState({}, '', 'index.html'); renderTopicPills(); render(); window.scrollTo({ top:0, behavior:'smooth' }); }
   if (action === 'about') alert('Gradient a day is a small, personal archive for turning reading into memory. Add one Markdown file per reading note.');
 });
 
@@ -270,23 +281,6 @@ $('#topic-pills').addEventListener('click', (event) => {
   render();
 });
 
-$('#mode-pills').addEventListener('click', (event) => {
-  const toggle = event.target.closest('[data-filter-toggle]');
-  if (toggle) {
-    const menu = toggle.closest('.filter-menu');
-    const open = menu.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    return;
-  }
-  const pill = event.target.closest('[data-mode]');
-  if (!pill) return;
-  state.detail = null;
-  state.mode = isSecondFilterClick('mode', pill.dataset.mode) ? 'brief' : pill.dataset.mode;
-  history.replaceState({}, '', 'index.html');
-  renderTopicPills();
-  renderModePills();
-  render();
-});
 document.addEventListener('click', (event) => {
   if (event.target.closest('.filter-menu')) return;
   document.querySelectorAll('.filter-menu.open').forEach(menu => {

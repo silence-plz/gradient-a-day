@@ -173,3 +173,4 @@ li:last-child { margin-bottom: 0; }
   .dialog-paper-section:first-child { padding: 20px; }
   .dialog-paper-section p, .dialog-paper-section li { font-size: 14px; line-height: 1.58; }
 }
+.paper-diagram { display:block; width:100%; height:auto; margin:16px 0 20px; border:1px solid #d9dfdc; border-radius:8px; }

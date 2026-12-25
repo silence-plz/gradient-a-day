@@ -21,6 +21,8 @@ takeaways:
 
 ## Key ideas & findings
 
+![CLIP architecture: image and text encoders produce normalized vectors for symmetric contrastive learning](assets/clip-architecture.png)
+
 ### Objective and data
 
 - Jointly trains image and text encoders on **400M** web image-text pairs.

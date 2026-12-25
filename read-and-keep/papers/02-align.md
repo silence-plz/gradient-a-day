@@ -22,6 +22,8 @@ takeaways:
 
 ## Key ideas & findings
 
+![ALIGN architecture: noisy image and alt-text pairs feed image and text encoders with bidirectional contrastive learning](assets/align-architecture.png)
+
 ### Objective and data
 
 - Trains a dual encoder on **1.8B** noisy image-alt-text pairs.

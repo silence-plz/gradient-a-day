@@ -23,6 +23,8 @@ takeaways:
 
 ## Key ideas & findings
 
+![LiT architecture: a frozen pretrained image encoder and trainable text encoder are aligned by contrastive loss](assets/lit-architecture.png)
+
 ### Method
 
 - LiT starts with a pretrained image encoder, freezes it, and trains a text encoder to align captions with its image embeddings using a contrastive loss.

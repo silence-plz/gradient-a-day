@@ -172,14 +172,16 @@ function render() {
   if (state.detail) { renderDetail(state.detail); return; }
   const visible = state.notes.filter(note => !state.topics.length || state.topics.includes(note.topic));
   $('#empty-state').hidden = visible.length !== 0;
-  const noteCard = (note, featured = false) => `<article class="note ${featured ? 'top-note' : ''} ${featured && !note.image ? 'text-only-note' : ''}">
+  const noteCard = (note, featured = false) => {
+    const summary = renderMarkdown(note.summary || note.body.split(/\n\s*\n/)[0]);
+    return `<article class="note ${featured ? 'top-note' : ''} ${featured && !note.image ? 'text-only-note' : ''}">
     ${featured && !state.topics.length ? '<span class="top-label">• Recent note</span>' : ''}
     <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.author ? ` · ${escapeHtml(note.author)}` : ''}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
     <h2><a href="?note=${encodeURIComponent(note.file)}">${escapeHtml(note.title)}</a></h2>
     ${note.image ? `<img class="note-banner" src="${escapeHtml(note.image)}" alt="${escapeHtml(note.title)}" />` : ''}
-    <div class="note-body">${renderMarkdown(note.summary || note.body.split(/\n\s*\n/)[0])}</div>
-    <a class="read-note" href="?note=${encodeURIComponent(note.file)}">Read the full article <span aria-hidden="true">↗</span></a>
+    <div class="note-body">${summary}</div>
   </article>`;
+  };
   if (!visible.length) { $('#notes').innerHTML = ''; return; }
   const columnCount = window.innerWidth <= 700 ? 1 : window.innerWidth <= 980 ? 2 : 3;
   const columns = Array.from({ length:columnCount }, () => []);

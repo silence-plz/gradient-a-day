@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 510" role="img" aria-labelledby="title desc">
+  <title id="title">H100 SXM hardware hierarchy</title>
+  <desc id="desc">Eight graphics processing clusters contain 66 texture processing clusters, which contain 132 streaming multiprocessors. Each SM has 128 FP32 CUDA cores and four Tensor Cores.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Arial,sans-serif;fill:#233443} .eyebrow{font-size:15px;letter-spacing:2px;font-weight:700;fill:#876741}.big{font-size:31px;font-weight:750}.small{font-size:17px;fill:#596975}.number{font-size:48px;font-weight:750;fill:#203645}.arrow{fill:none;stroke:#bd8e55;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#bd8e55"/></marker>
+  </defs>
+  <rect width="1100" height="510" rx="22" fill="#f7f4ed"/>
+  <text x="48" y="59" class="eyebrow">ONE SHIPPING H100 SXM GPU</text>
+  <text x="48" y="101" class="big">Zoom from chip to execution unit</text>
+  <g>
+    <rect x="48" y="158" width="216" height="248" rx="18" fill="#e5edf0" stroke="#bbd0d6" stroke-width="2"/>
+    <text x="69" y="207" class="eyebrow">GPU</text><text x="69" y="277" class="number">1</text>
+    <text x="69" y="321" class="small">compute die</text><text x="69" y="350" class="small">+ caches and links</text>
+  </g>
+  <path d="M272 282h42" class="arrow" marker-end="url(#tip)"/>
+  <g>
+    <rect x="327" y="158" width="216" height="248" rx="18" fill="#dce8e7" stroke="#9dbdb9" stroke-width="2"/>
+    <text x="348" y="207" class="eyebrow">GPCs</text><text x="348" y="277" class="number">8</text>
+    <text x="348" y="321" class="small">large processing</text><text x="348" y="350" class="small">clusters</text>
+  </g>
+  <path d="M551 282h42" class="arrow" marker-end="url(#tip)"/>
+  <g>
+    <rect x="606" y="158" width="216" height="248" rx="18" fill="#eee5d8" stroke="#d6b890" stroke-width="2"/>
+    <text x="627" y="207" class="eyebrow">TPCs</text><text x="627" y="277" class="number">66</text>
+    <text x="627" y="321" class="small">2 SMs in each</text><text x="627" y="350" class="small">enabled TPC</text>
+  </g>
+  <path d="M830 282h42" class="arrow" marker-end="url(#tip)"/>
+  <g>
+    <rect x="885" y="158" width="167" height="248" rx="18" fill="#dbe6ef" stroke="#a6bed1" stroke-width="2"/>
+    <text x="906" y="207" class="eyebrow">SMs</text><text x="906" y="277" class="number">132</text>
+    <text x="906" y="319" class="small">128 FP32 cores</text><text x="906" y="348" class="small">4 Tensor Cores</text><text x="906" y="377" class="small">per SM</text>
+  </g>
+  <text x="48" y="458" class="small">Counts describe the enabled SXM product, not a map of physical block placement.</text>
+</svg>

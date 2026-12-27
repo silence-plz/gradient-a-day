@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 530" role="img" aria-labelledby="title desc">
+  <title id="title">H100 memory and communication paths</title>
+  <desc id="desc">A schematic distinguishes local register files and L1 shared memory from GPU-wide L2 cache and package HBM3. PCIe connects to the host, while NVLink connects to other GPUs.</desc>
+  <defs>
+    <style>text{font-family:Inter,Arial,sans-serif;fill:#253645}.eyebrow{font-size:15px;letter-spacing:1.5px;font-weight:700;fill:#896742}.label{font-size:23px;font-weight:700}.small{font-size:17px;fill:#5a6b76}.arrow{fill:none;stroke:#a97d54;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}</style>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a97d54"/></marker>
+  </defs>
+  <rect width="1100" height="530" rx="22" fill="#f7f4ed"/>
+  <text x="46" y="55" class="eyebrow">KEEP THE THREE DATA PATHS SEPARATE</text>
+  <rect x="47" y="91" width="1002" height="252" rx="19" fill="#fffdf9" stroke="#c8d1d2" stroke-width="2"/>
+  <text x="69" y="125" class="eyebrow">WITHIN ONE H100 SXM</text>
+  <rect x="70" y="164" width="186" height="126" rx="13" fill="#dce9e7" stroke="#a4beb8" stroke-width="2"/>
+  <text x="86" y="202" class="label">Registers</text><text x="86" y="231" class="small">256 KiB / SM</text><text x="86" y="259" class="small">thread-local values</text>
+  <path d="M257 228h32" class="arrow" marker-end="url(#tip)"/>
+  <rect x="300" y="164" width="218" height="126" rx="13" fill="#e5eced" stroke="#abc2c7" stroke-width="2"/>
+  <text x="316" y="202" class="label">L1 / shared</text><text x="316" y="231" class="small">256 KB combined</text><text x="316" y="259" class="small">SM-local reuse</text>
+  <path d="M519 228h32" class="arrow" marker-end="url(#tip)"/>
+  <rect x="562" y="164" width="182" height="126" rx="13" fill="#e7e5ed" stroke="#b6b0c7" stroke-width="2"/>
+  <text x="579" y="202" class="label">L2 cache</text><text x="579" y="231" class="small">50 MB</text><text x="579" y="259" class="small">GPU-wide</text>
+  <path d="M745 228h32" class="arrow" marker-end="url(#tip)"/>
+  <rect x="788" y="164" width="237" height="126" rx="13" fill="#eee3d5" stroke="#cbb18e" stroke-width="2"/>
+  <text x="805" y="202" class="label">HBM3 stacks</text><text x="805" y="231" class="small">80 GB, five stacks</text><text x="805" y="259" class="small">3.35 TB/s peak</text>
+  <text x="49" y="386" class="eyebrow">OUTSIDE THIS GPU</text>
+  <rect x="48" y="411" width="479" height="76" rx="13" fill="#e4eaf0" stroke="#aec1d0" stroke-width="2"/>
+  <text x="70" y="444" class="label">PCIe Gen 5 ×16</text><text x="70" y="470" class="small">host ↔ GPU · 64 GB/s peak per direction</text>
+  <rect x="570" y="411" width="479" height="76" rx="13" fill="#e1e9e2" stroke="#afc5b1" stroke-width="2"/>
+  <text x="592" y="444" class="label">NVLink</text><text x="592" y="470" class="small">GPU ↔ GPU · up to 900 GB/s aggregate</text>
+</svg>

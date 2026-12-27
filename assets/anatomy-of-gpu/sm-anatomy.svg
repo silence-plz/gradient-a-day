@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+  <title id="title">Streaming multiprocessor anatomy</title>
+  <desc id="desc">A schematic SM receives thread blocks, schedules 32-thread warps, stores live values in registers, and issues operations to FP32, Tensor Core, and load-store pipelines. It has a shared L1 and shared-memory subsystem and a Tensor Memory Accelerator path.</desc>
+  <defs>
+    <style>text{font-family:Inter,Arial,sans-serif;fill:#263746}.eyebrow{font-size:15px;letter-spacing:1.6px;font-weight:700;fill:#866a4f}.label{font-size:24px;font-weight:700}.small{font-size:17px;fill:#5b6a74}.arrow{fill:none;stroke:#ad8056;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}</style>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#ad8056"/></marker>
+  </defs>
+  <rect width="1100" height="590" rx="22" fill="#f7f4ed"/>
+  <text x="46" y="54" class="eyebrow">INSIDE ONE STREAMING MULTIPROCESSOR</text>
+  <text x="46" y="91" class="small">A logical diagram, not a physical floorplan</text>
+  <rect x="47" y="122" width="245" height="76" rx="13" fill="#e8ebed" stroke="#b8c6ca" stroke-width="2"/>
+  <text x="68" y="155" class="label">Thread blocks</text><text x="68" y="180" class="small">arrive from the grid</text>
+  <path d="M293 160h60" class="arrow" marker-end="url(#tip)"/>
+  <rect x="368" y="122" width="302" height="76" rx="13" fill="#dce9e7" stroke="#9bb9b1" stroke-width="2"/>
+  <text x="389" y="155" class="label">Warp schedulers</text><text x="389" y="180" class="small">issue ready 32-thread warps</text>
+  <path d="M671 160h59" class="arrow" marker-end="url(#tip)"/>
+  <rect x="743" y="122" width="307" height="76" rx="13" fill="#e5ebf2" stroke="#a8bfd0" stroke-width="2"/>
+  <text x="764" y="155" class="label">Register file</text><text x="764" y="180" class="small">64K × 32-bit registers / SM</text>
+  <path d="M520 200v68" class="arrow" marker-end="url(#tip)"/>
+  <text x="48" y="245" class="eyebrow">EXECUTION PATHS</text>
+  <rect x="47" y="278" width="310" height="125" rx="14" fill="#e2edf0" stroke="#b1cbd2" stroke-width="2"/>
+  <text x="69" y="316" class="label">FP32 / INT / SFU</text><text x="69" y="345" class="small">scalar arithmetic and</text><text x="69" y="371" class="small">specialized functions</text>
+  <rect x="394" y="278" width="309" height="125" rx="14" fill="#e6e3ed" stroke="#bcb5cd" stroke-width="2"/>
+  <text x="416" y="316" class="label">Tensor Cores</text><text x="416" y="345" class="small">matrix multiply-accumulate</text><text x="416" y="371" class="small">4 units per SM</text>
+  <rect x="741" y="278" width="309" height="125" rx="14" fill="#eee6d8" stroke="#d1b78e" stroke-width="2"/>
+  <text x="763" y="316" class="label">Load / store</text><text x="763" y="345" class="small">addresses and movement</text><text x="763" y="371" class="small">through cache hierarchy</text>
+  <rect x="47" y="445" width="1003" height="94" rx="14" fill="#e3e9e2" stroke="#b3c4b5" stroke-width="2"/>
+  <text x="69" y="483" class="label">L1 cache + shared memory</text>
+  <text x="69" y="511" class="small">256 KB combined pool; shared-memory carveout configurable up to 228 KB per SM</text>
+  <path d="M894 407v31" class="arrow" marker-end="url(#tip)"/>
+  <text x="47" y="569" class="small">Hopper TMA can move tensor tiles asynchronously between global and shared memory.</text>
+</svg>

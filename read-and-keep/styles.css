@@ -82,8 +82,7 @@ li::before { content: ""; position: absolute; top: .65em; left: 0; width: 5px; h
 li:last-child { margin-bottom: 0; }
 .takeaways { color: #28445b; background: var(--warm-soft); }
 .takeaways li::before { background: var(--warm); }
-.idea-highlight { padding: 0 .08em .03em; border-radius: 2px; background: #f9e6c7; color: #653b1f; font-weight: 700; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.takeaways .idea-highlight { background: #f5d9a9; }
+.idea-highlight { background: transparent; color: #9a4e25; font-weight: 700; }
 .page-footer { padding: 0 32px 22px; color: var(--muted); font-size: 11px; }
 .loading-cell { padding: 34px 17px; color: var(--muted); text-align: center; }
 .unread-section { max-width: 1080px; padding: 0 32px 32px; }
@@ -135,7 +134,6 @@ li:last-child { margin-bottom: 0; }
 .dialog-paper-section li { margin-bottom: 11px; padding-left: 20px; }
 .dialog-paper-section li::before { top: .72em; width: 6px; height: 6px; border-radius: 50%; }
 .dialog-paper-section strong { color: #173f61; font-weight: 700; }
-.dialog-paper-section .idea-highlight { background: #f9e6c7; color: #653b1f; }
 .dialog-paper-section a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .dialog-paper-section .katex { color: #173f61; font-size: 1.03em; }
 .dialog-paper-section .katex-display { margin: 12px 0; overflow-x: auto; overflow-y: hidden; text-align: left; }

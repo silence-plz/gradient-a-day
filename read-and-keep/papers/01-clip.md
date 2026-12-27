@@ -15,8 +15,8 @@ keywords:
 - zero-shot classification
 - prompt ensembling
 takeaways:
-- Performance was more sensitive to text encoder capacity
-- Neg Sampling is integral part of CLIP
+- Performance was less sensitive to ==text encoder capacity==
+- ==Negative sampling== is integral to CLIP
 ---
 
 ## Key ideas & findings
@@ -26,7 +26,7 @@ takeaways:
 ### Objective and data
 
 - Jointly trains image and text encoders on **400M** web image-text pairs.
-- Symmetric contrastive loss matches paired images and text; other in-batch pairs are negatives.
+- ==Symmetric contrastive loss== matches paired images and text; other in-batch pairs are negatives.
 
 ### Training setup
 
@@ -38,9 +38,9 @@ takeaways:
 ### Details and findings to keep
 
 - Similar but incorrect pairs have more influence under softmax loss.
-- Bigger batches offer more diverse negatives and more chances of hard negatives.
+- Bigger batches offer more diverse negatives and more chances of ==hard negatives==.
 - Prompt averaging improves zero-shot classification; 80 prompts added **3.5 points** on ImageNet.
-- Random negatives give weak coverage of subtle attribute and relation changes.
+- Random negatives give weak coverage of subtle ==attribute and relation changes==.
 
 ## Next papers to explore
 

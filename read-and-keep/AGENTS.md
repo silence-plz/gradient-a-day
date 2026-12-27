@@ -62,6 +62,8 @@ Use `short_title` when the index should show a familiar name such as CLIP; the d
 - Add distinctive `keywords` for search, including terms missing from the title.
 - Use `**bold**` sparingly. Wrap equations in `\\( ... \\)` for inline math or `\\[ ... \\]` for display math.
 
+Use ==double equals== around a few short defining phrases in each paper's takeaways and Key ideas & findings. These render as subtle highlights in the index and detail dialog. Avoid highlighting whole sentences or every bullet.
+
 ## Site behavior
 
 - `papers/index.json` lists every Markdown file loaded by `app.js`; every listed file must exist.

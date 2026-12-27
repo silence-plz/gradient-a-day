@@ -17,8 +17,8 @@ keywords:
 - asymmetric similarity
 - token selection
 takeaways:
-- Patch-to-word late interaction preserves fine-grained alignment without cross-attention.
-- Multi-vector contrastive learning can scale when token count, dimension, and precision are controlled.
+- ==Patch-to-word late interaction== preserves fine-grained alignment without cross-attention.
+- ==Multi-vector contrastive learning== can scale when token count, dimension, and precision are controlled.
 ---
 
 ## Key ideas & findings
@@ -27,15 +27,15 @@ takeaways:
 
 ![Two independent encoders produce patch and word tokens; directional MaxSim scores train a contrastive objective](assets/filip-architecture.png)
 
-- A single global image or text embedding can hide which words match which visual regions. FILIP retains patch and word token embeddings from separate encoders and compares them after encoding.
+- A ==single global embedding== can hide which words match which visual regions. FILIP retains patch and word token embeddings from separate encoders and compares them after encoding.
 - Each image patch finds its best matching word; averaging those maxima gives the **image-to-text** score. Reversing the roles gives the **text-to-image** score. The two scores need not be equal.
-- Both directional scores enter a contrastive training loss. This gives fine-grained interaction without a cross-attention module, while image and text features can still be computed independently.
+- Both directional scores enter a contrastive training loss. This gives ==fine-grained interaction without cross-attention==, while image and text features can still be computed independently.
 - The paper trains new encoders with this loss; applying late-interaction scoring to already frozen encoders is a separate experiment, not its reported training result.
 
 ### Models and efficiency
 
 - **FILIPbase** uses a ViT-B/32 image encoder; **FILIPlarge** uses ViT-L/14. Both project tokens into a 256-dimensional joint space.
-- The token-pair comparisons cost more than global cosine similarity. To scale training, FILIP communicates fp16 features and retains the **25% most representative tokens per image or text** before communication across workers. This is token selection, not sample selection.
+- The token-pair comparisons cost more than global cosine similarity. To scale training, FILIP communicates fp16 features and retains the **25% most representative tokens per image or text** before communication across workers. This is ==token selection==, not sample selection.
 - In the paper's efficiency ablation, 256-dimensional fp16 features with 25% tokens took **1.39 s/step and 16.1 GB**, versus **2.85 s/step and 26 GB** for 512-dimensional fp32 features with all tokens; ImageNet zero-shot top-1 was **34.3% versus 34.6%**.
 
 ### What the experiments show

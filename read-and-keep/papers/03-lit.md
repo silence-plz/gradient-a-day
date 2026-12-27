@@ -17,8 +17,8 @@ keywords:
 - data efficiency
 - lit
 takeaways:
-- Learn visual representations and image-text alignment as separate problems.
-- Freezing a strong image tower constrains alignment to preserve its general visual features.
+- Learn ==visual representations== and ==image-text alignment== as separate problems.
+- ==Freeze the image tower== to preserve its general visual features during alignment.
 ---
 
 ## Key ideas & findings
@@ -27,15 +27,15 @@ takeaways:
 
 ### Method
 
-- LiT starts with a pretrained image encoder, freezes it, and trains a text encoder to align captions with its image embeddings using a contrastive loss.
+- LiT starts with a pretrained image encoder, ==freezes it==, and trains a text encoder to align captions with its image embeddings using a contrastive loss.
 - This separates learning a reusable visual representation from learning a language interface to that representation; the image and text towers are not interchangeable.
 
 ### Which tower should be locked?
 
 - A pretrained image tower helps; locking it generally works better than fine-tuning it, including in the paper's large-data comparison.
-- Fine-tuning the image tower lowers loss on the alignment training data but can degrade out-of-distribution alignment and the generality of its visual features.
+- Fine-tuning the image tower lowers loss on the alignment training data but can degrade ==out-of-distribution alignment== and the generality of its visual features.
 - Locking the text tower while training the image tower performs poorly. The text encoder needs room to learn how language maps into the fixed visual space.
-- Freezing is an optimization constraint: the text tower must adapt to visual features that cannot move. It also means alignment cannot express visual distinctions missing from those frozen features.
+- ==Freezing is an optimization constraint==: the text tower must adapt to visual features that cannot move. It also means alignment cannot express visual distinctions missing from those frozen features.
 
 ### Ablations worth remembering
 

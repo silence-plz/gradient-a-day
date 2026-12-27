@@ -17,8 +17,8 @@ keywords:
 - multimodal text decoder
 - token-level supervision
 takeaways:
-- Contrastive loss learns global image-text similarity; captioning adds token-level supervision.
-- One shared image encoder supports retrieval, captioning, and visual recognition.
+- ==Contrastive loss== learns global similarity; ==captioning== adds token-level supervision.
+- One ==shared image encoder== supports retrieval, captioning, and visual recognition.
 ---
 
 ## Key ideas & findings
@@ -27,10 +27,10 @@ takeaways:
 
 ![CoCa architecture: cascaded image poolers feed contrastive alignment and caption generation](assets/coca-architecture.png)
 
-- A Vision Transformer encodes the image; a **generative attentional pooler** produces visual tokens for the multimodal text decoder, then a **contrastive attentional pooler** reduces them to one image embedding.
+- A Vision Transformer encodes the image; a ==generative attentional pooler== produces visual tokens for the multimodal text decoder, then a **contrastive attentional pooler** reduces them to one image embedding.
 - The lower, **unimodal text decoder** reads caption tokens without image cross-attention. A learnable **[CLS]** token supplies the text embedding for contrastive alignment with the pooled image embedding.
 - The upper, **multimodal text decoder** cross-attends to visual tokens and predicts caption tokens. Thus one model learns a shared retrieval space and an image-conditioned language model.
-- Contrastive supervision shapes global image-text similarity, while captioning supplies token-level learning signals that also improve the visual representation used for recognition.
+- Contrastive supervision shapes ==global image-text similarity==, while captioning supplies ==token-level learning signals== that also improve the visual representation used for recognition.
 
 ### Pretraining recipe
 
@@ -42,5 +42,5 @@ takeaways:
 
 ### Why combine the losses?
 
-- The contrastive path enables zero-shot classification and image-text retrieval using aligned embeddings; the captioning path enables generation and joint image-text understanding.
+- The ==contrastive path== enables zero-shot classification and image-text retrieval using aligned embeddings; the ==captioning path== enables generation and joint image-text understanding.
 - CoCa trains both paths end-to-end from scratch in one stage, treating image labels as text alongside web captions.

@@ -3,7 +3,7 @@ title: Anatomy of a GPU: opening up the NVIDIA H100
 date: 2026-12-27
 topic: gpu
 author: Gaurav K
-image: assets/anatomy-of-gpu/h100-cover.png
+image: assets/anatomy-of-gpu/h100-cover-v2.png
 summary: Follow a PyTorch operation through an H100: from thread blocks and streaming multiprocessors to registers, Tensor Cores, HBM and the links outside the chip.
 ---
 

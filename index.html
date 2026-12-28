@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A quiet daily journal for turning papers into durable understanding." />
     <title>Gradient a day — A learning newspaper</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=layout-2" />
     <script>
       window.MathJax = {
         tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
@@ -19,6 +19,10 @@
       <header class="masthead-tools date-only">
         <time id="edition-date"></time>
       </header>
+      <nav class="section-nav" aria-label="Site sections">
+        <a href="./" aria-current="page">Gradient a day</a>
+        <a href="read-and-keep/">Read &amp; keep</a>
+      </nav>
 
       <section class="intro">
         <h1><button data-action="home">Gradient a day</button></h1>
@@ -44,6 +48,6 @@
         <!-- <p class="inspiration-note">Inspired by <a href="https://tdd.cat/" target="_blank" rel="noreferrer">tdd.cat</a></p> -->
       </footer>
     </main>
-    <script src="app.js?v=miniclip-1"></script>
+    <script src="app.js?v=layout-2"></script>
   </body>
 </html>

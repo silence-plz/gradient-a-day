@@ -173,31 +173,36 @@ function render() {
   const visible = state.notes.filter(note => !state.topics.length || state.topics.includes(note.topic));
   $('#empty-state').hidden = visible.length !== 0;
   const noteCard = (note, featured = false) => {
+    const opening = note.body.split(/\n\s*\n/).filter(block => /^[A-Za-z]/.test(block.trim())).slice(0, 2).join('\n\n');
     const summary = renderMarkdown(note.summary || note.body.split(/\n\s*\n/)[0]);
-    return `<article class="note ${featured ? 'top-note' : ''} ${featured && !note.image ? 'text-only-note' : ''}">
+    const featuredSummary = featured && opening ? renderMarkdown(opening) : summary;
+    return `<article class="note ${featured ? 'top-note' : ''} ${note.image ? 'has-banner' : 'text-only-note'}">
     ${featured && !state.topics.length ? '<span class="top-label">• Recent note</span>' : ''}
     <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.author ? ` · ${escapeHtml(note.author)}` : ''}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
-    <h2><a href="?note=${encodeURIComponent(note.file)}">${escapeHtml(note.title)}</a></h2>
+    <h2><a href="?note=${encodeURIComponent(note.file)}" title="${escapeHtml(note.title)}">${escapeHtml(note.title)}</a></h2>
     ${note.image ? `<img class="note-banner" src="${escapeHtml(note.image)}" alt="${escapeHtml(note.title)}" />` : ''}
-    <div class="note-body">${summary}</div>
+    ${featured ? `<div class="note-body featured-summary">${featuredSummary}</div><div class="note-body mobile-summary">${summary}</div>` : `<div class="note-body">${summary}</div>`}
   </article>`;
   };
   if (!visible.length) { $('#notes').innerHTML = ''; return; }
-  const columnCount = window.innerWidth <= 700 ? 1 : window.innerWidth <= 980 ? 2 : 3;
-  const columns = Array.from({ length:columnCount }, () => []);
-  visible.slice(1).forEach((note, index) => columns[index % columnCount].push(note));
-  $('#notes').innerHTML = `${noteCard(visible[0], true)}<div class="note-grid">${columns.map(column => `<div class="note-column">${column.map(note => noteCard(note)).join('')}</div>`).join('')}</div>`;
+  $('#notes').innerHTML = `${noteCard(visible[0], true)}<div class="note-grid">${visible.slice(1).map(note => noteCard(note)).join('')}</div>`;
 }
 
 function renderDetail(note) {
   $('#note-filters').hidden = false;
   $('#empty-state').hidden = true;
+  const suggestions = state.notes
+    .filter(candidate => candidate.file !== note.file)
+    .sort((a, b) => Number(b.topic === note.topic) - Number(a.topic === note.topic)
+      || String(b.date || '').localeCompare(String(a.date || '')))
+    .slice(0, 3);
   $('#notes').innerHTML = `<article class="full-note">
     <a class="back-link" href="index.html">← Back to notes</a>
     <div class="note-meta"><span class="topic">${escapeHtml(note.topic)}</span>${note.author ? ` · ${escapeHtml(note.author)}` : ''}${renderSource(note) ? ` · ${renderSource(note)}` : ''}</div>
     <h2>${escapeHtml(note.title)}</h2>
     ${note.image ? `<img class="note-banner" src="${escapeHtml(note.image)}" alt="${escapeHtml(note.title)}" />` : ''}
     <div class="note-body">${renderMarkdown(note.body)}</div>
+    ${suggestions.length ? `<section class="related-posts" aria-label="Read next"><h3>Read next</h3><div class="related-grid">${suggestions.map(candidate => `<a class="related-card" href="?note=${encodeURIComponent(candidate.file)}"><span class="related-topic">${escapeHtml(candidate.topic || 'Note')}</span><strong>${escapeHtml(candidate.title)}</strong><span class="related-date">${escapeHtml(candidate.date || '')}</span></a>`).join('')}</div></section>` : ''}
   </article>`;
   typesetMath();
 }

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">EVA-CLIP model architecture</title>
+  <desc id="desc">EVA masked feature pretraining initializes the vision encoder. CLIP or OpenCLIP initializes the text encoder. Both encode image-text pairs, and their embeddings are aligned with contrastive loss. Image tokens can be randomly masked during training.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fbf7ed"/><stop offset="1" stop-color="#f1eee5"/></linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7a806f"/></marker>
+    <style>
+      .label{font:600 19px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#22372d}
+      .small{font:15px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#536155}
+      .step{font:700 13px system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:2px;fill:#798374}
+      .box{stroke:#d8ded0;stroke-width:2}
+      .arrow{fill:none;stroke:#7a806f;stroke-width:3;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="26" fill="url(#paper)"/>
+  <rect x="30" y="30" width="1140" height="195" rx="20" fill="#fffdf7" stroke="#e4e5d9" stroke-width="2"/>
+  <text x="62" y="67" class="step">01  VISION PRETRAINING</text>
+  <rect x="65" y="94" width="188" height="99" rx="15" fill="#e9eee7" class="box"/>
+  <text x="159" y="132" text-anchor="middle" class="label">Images</text>
+  <text x="159" y="161" text-anchor="middle" class="small">masked patches</text>
+  <path d="M255 144 H309" class="arrow"/>
+  <rect x="312" y="94" width="195" height="99" rx="15" fill="#dceae1" class="box"/>
+  <text x="409" y="132" text-anchor="middle" class="label">EVA student</text>
+  <text x="409" y="161" text-anchor="middle" class="small">vision transformer</text>
+  <path d="M510 144 H567" class="arrow"/>
+  <rect x="570" y="94" width="229" height="99" rx="15" fill="#f2e5d0" stroke="#e9d3ac" stroke-width="2"/>
+  <text x="684" y="132" text-anchor="middle" class="label">Feature prediction</text>
+  <text x="684" y="161" text-anchor="middle" class="small">masked positions</text>
+  <path d="M851 144 H803" class="arrow"/>
+  <rect x="855" y="94" width="278" height="99" rx="15" fill="#ecebe0" class="box"/>
+  <text x="994" y="132" text-anchor="middle" class="label">CLIP vision teacher</text>
+  <text x="994" y="161" text-anchor="middle" class="small">target image features</text>
+  <path d="M409 194 V270 H356 V310" class="arrow"/>
+  <text x="428" y="262" class="small">pretrained weights</text>
+  <rect x="30" y="300" width="1140" height="285" rx="20" fill="#fffdf7" stroke="#e4e5d9" stroke-width="2"/>
+  <text x="62" y="338" class="step">02  IMAGE-TEXT ALIGNMENT</text>
+  <rect x="65" y="377" width="188" height="111" rx="15" fill="#e9eee7" class="box"/>
+  <text x="159" y="418" text-anchor="middle" class="label">Image</text>
+  <text x="159" y="447" text-anchor="middle" class="small">50% token masking*</text>
+  <path d="M255 433 H285" class="arrow"/>
+  <rect x="290" y="377" width="217" height="111" rx="15" fill="#dceae1" class="box"/>
+  <text x="398" y="418" text-anchor="middle" class="label">EVA image encoder</text>
+  <text x="398" y="447" text-anchor="middle" class="small">pretrained vision weights</text>
+  <path d="M509 433 H559" class="arrow"/>
+  <rect x="565" y="386" width="160" height="92" rx="15" fill="#e3ead9" class="box"/>
+  <text x="645" y="423" text-anchor="middle" class="label">Image</text>
+  <text x="645" y="451" text-anchor="middle" class="small">embedding</text>
+  <rect x="65" y="510" width="188" height="50" rx="14" fill="#f7e8d7" stroke="#eadac7" stroke-width="2"/>
+  <text x="159" y="542" text-anchor="middle" class="label">Caption</text>
+  <path d="M255 535 H285" class="arrow"/>
+  <rect x="290" y="500" width="217" height="70" rx="15" fill="#f7e8d7" stroke="#eadac7" stroke-width="2"/>
+  <text x="398" y="527" text-anchor="middle" class="label">Text encoder</text>
+  <text x="398" y="550" text-anchor="middle" class="small">CLIP / OpenCLIP init</text>
+  <path d="M509 535 H559" class="arrow"/>
+  <rect x="565" y="490" width="160" height="80" rx="15" fill="#f9e9d5" stroke="#eadac7" stroke-width="2"/>
+  <text x="645" y="522" text-anchor="middle" class="label">Text</text>
+  <text x="645" y="549" text-anchor="middle" class="small">embedding</text>
+  <path d="M727 432 H816 V465" class="arrow"/>
+  <path d="M727 530 H816 V494" class="arrow"/>
+  <rect x="822" y="407" width="304" height="117" rx="18" fill="#254d3b"/>
+  <text x="974" y="453" text-anchor="middle" style="font:600 22px system-ui,sans-serif;fill:#fffdf5">Contrastive loss</text>
+  <text x="974" y="485" text-anchor="middle" style="font:16px system-ui,sans-serif;fill:#dce9dd">paired embeddings align</text>
+  <text x="64" y="604" class="small">*Random image-token masking is an efficiency option during contrastive training.</text>
+</svg>

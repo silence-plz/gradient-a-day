@@ -260,4 +260,5 @@ dialog.addEventListener('cancel', event => { event.preventDefault(); closePaper(
 dialog.addEventListener('click', event => { if (event.target === dialog) closePaper(); });
 dialog.addEventListener('close', () => dialog.classList.remove('is-open'));
 
+document.getElementById('edition-date').textContent = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(new Date());
 loadPapers();

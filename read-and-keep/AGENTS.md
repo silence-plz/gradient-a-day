@@ -1,6 +1,6 @@
 # Read & Keep
 
-Read & Keep is the paper index at `/read-and-keep/`. It is a static HTML/CSS/JavaScript page backed by Markdown notes in `papers/`. The index keeps four columns: Paper, Date, Category, and Key takeaway. Clicking a title opens that paper's longer note. `/read-and-keep/unread/` is the Reading queue: it lists linked papers that do not yet have their own index entry.
+Read & Keep is the paper index at `/read-and-keep/`. It is a static HTML/CSS/JavaScript page backed by Markdown notes in `papers/`. The index keeps three columns: Paper (including the date added), Category, and Key takeaway. Clicking a title opens that paper's longer note. `/read-and-keep/unread/` is the Reading queue: it lists linked papers that do not yet have their own index entry.
 
 ## Adding a paper
 
@@ -70,7 +70,7 @@ Use ==double equals== around a few short defining phrases in each paper's takeaw
 - `app.js` parses front matter for index metadata, sorts by descending `index`, and renders the Markdown body as sections in the detail dialog.
 - `unread/app.js` scans recommendation links in every indexed note, deduplicates them by URL, and excludes URLs already in the index. Update its section matching if the recommendation headings change.
 - Search matches title, category, authors, and keywords. Keep the toolbar compact.
-- Keep the current visual language and table columns when changing the detail view.
+- Keep the current visual language and three-column index when changing the detail view.
 
 ## Validation
 

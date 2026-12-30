@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="A simple index of papers, ideas, and notes to keep." />
     <title>Read &amp; keep — Paper index</title>
-    <link rel="stylesheet" href="styles.css?v=15" />
+    <link rel="stylesheet" href="styles.css?v=16" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous" />
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
@@ -49,20 +49,18 @@
             <caption class="sr-only">Papers, dates, categories, and key takeaways</caption>
             <colgroup>
               <col class="paper-column" />
-              <col class="date-column" />
               <col class="category-column" />
               <col class="takeaways-column" />
             </colgroup>
             <thead>
               <tr>
                 <th scope="col">Paper</th>
-                <th scope="col">Date</th>
                 <th scope="col">Category</th>
                 <th scope="col">Key takeaway</th>
               </tr>
             </thead>
             <tbody id="paper-rows">
-              <tr><td colspan="4" class="loading-cell">Loading paper index…</td></tr>
+              <tr><td colspan="3" class="loading-cell">Loading paper index…</td></tr>
             </tbody>
           </table>
         </div>
@@ -86,6 +84,6 @@
       </div>
     </dialog>
 
-    <script defer src="app.js?v=14"></script>
+    <script defer src="app.js?v=15"></script>
   </body>
 </html>

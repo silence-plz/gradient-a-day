@@ -151,14 +151,14 @@ function renderRows(papers) {
       <div class="paper-meta-row">
         <a class="paper-link" href="${escapeHtml(paper.url)}" target="_blank" rel="noreferrer">Open actual paper ↗</a>
         <span class="paper-meta">${escapeHtml(paper.authors)} · ${escapeHtml(paper.year)}</span>
+        <time class="paper-date" datetime="${escapeHtml(paper.date)}">Added ${escapeHtml(formatPaperDate(paper.date))}</time>
       </div>
     </td>
-    <td class="date-cell"><time datetime="${escapeHtml(paper.date)}">${escapeHtml(formatPaperDate(paper.date))}</time></td>
     <td class="category-cell"><span class="category-label">${escapeHtml(paper.category)}</span></td>
     <td class="takeaways">${listMarkup(paper.takeaways)}</td>
   </tr>`).join('') : allPapers.length
-    ? '<tr><td colspan="4" class="empty-filter-cell"><strong>No papers match this search.</strong><br>Try a different title or clear the search.</td></tr>'
-    : '<tr><td colspan="4" class="empty-filter-cell"><strong>No papers yet.</strong><br>New paper notes will appear here.</td></tr>';
+    ? '<tr><td colspan="3" class="empty-filter-cell"><strong>No papers match this search.</strong><br>Try a different title or clear the search.</td></tr>'
+    : '<tr><td colspan="3" class="empty-filter-cell"><strong>No papers yet.</strong><br>New paper notes will appear here.</td></tr>';
   papers.forEach(paper => paperById.set(paper.id, paper));
   const total = allPapers.length;
   paperCount.textContent = papers.length === total
@@ -191,7 +191,7 @@ function searchableText(paper) {
 async function loadPapers() {
   if (window.location.protocol === 'file:') {
     paperCount.textContent = 'Local server needed';
-    rows.innerHTML = '<tr><td colspan="4" class="loading-cell"><strong>Open this page through a local server.</strong><br>From the project folder, run <code>python3 -m http.server 8000</code>, then visit <code>http://localhost:8000/read-and-keep/</code>.</td></tr>';
+    rows.innerHTML = '<tr><td colspan="3" class="loading-cell"><strong>Open this page through a local server.</strong><br>From the project folder, run <code>python3 -m http.server 8000</code>, then visit <code>http://localhost:8000/read-and-keep/</code>.</td></tr>';
     return;
   }
 
@@ -218,7 +218,7 @@ async function loadPapers() {
     if (requestedPaper) openPaper(requestedPaper);
   } catch (error) {
     paperCount.textContent = 'Paper index unavailable';
-    rows.innerHTML = '<tr><td colspan="4" class="loading-cell"><strong>Could not load the Markdown paper files.</strong><br>Check that the local server is running and that the URL is <code>/read-and-keep/</code>.</td></tr>';
+    rows.innerHTML = '<tr><td colspan="3" class="loading-cell"><strong>Could not load the Markdown paper files.</strong><br>Check that the local server is running and that the URL is <code>/read-and-keep/</code>.</td></tr>';
     console.error(error);
   }
 }

@@ -213,4 +213,7 @@ li:last-child { margin-bottom: 0; }
 @media (max-width: 700px) {
   .header-row { padding-top: 34px; }
   .page-header h1 { font-size: clamp(38px, 10vw, 48px); }
+  .table-toolbar-tools { flex-wrap: wrap; justify-content: flex-start; gap: 8px 15px; }
+  .table-toolbar-tools .unread-link { margin-right: 0; }
+  .table-toolbar .search-control { flex-basis: 100%; width: 100%; }
 }

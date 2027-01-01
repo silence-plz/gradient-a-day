@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A checkpoint-level comparison of CLIP, LiT, ALIGN, EVA-CLIP, SigLIP and SigLIP 2." />
+    <title>Model comparison — Read &amp; keep</title>
+    <link rel="stylesheet" href="../styles.css?v=17" />
+    <link rel="stylesheet" href="compare.css?v=2" />
+    <script defer src="compare.js?v=1"></script>
+  </head>
+  <body>
+    <main class="sheet">
+      <header class="page-header">
+        <div class="masthead-date">READ &amp; KEEP / FIELD GUIDE</div>
+        <nav class="section-nav" aria-label="Site sections">
+          <a href="../../">Gradient a day</a>
+          <a href="../" aria-current="page">Read &amp; keep</a>
+        </nav>
+        <div class="header-row">
+          <div class="header-title-block">
+            <h1>Six ways to align</h1>
+            <p class="subtitle">A checkpoint-level view of architecture, optimization and zero-shot performance.</p>
+          </div>
+        </div>
+      </header>
+
+      <div class="comparison-content">
+        <a class="back-link" href="../">← Paper index</a>
+        <div class="comparison-intro">
+          <p>CLIP, EVA-CLIP, SigLIP 1 and SigLIP 2 use a B/16 image encoder at 224 px. LiT also uses B/16, but freezes its pretrained image tower and pairs it with BERT-base. ALIGN uses EfficientNet-L2 and BERT-Large. Compare scores with care: training data, schedules and evaluation protocols differ.</p>
+        </div>
+
+        <section aria-labelledby="architecture-title">
+          <div class="section-heading">
+            <div><span class="eyebrow">01 / TRAINING RECIPE</span><h2 id="architecture-title">Inside each model</h2></div>
+            <span class="table-hint">Scroll table →</span>
+          </div>
+          <div class="comparison-scroll" tabindex="0" role="region" aria-label="Model architecture comparison; scroll horizontally to see all columns">
+            <table class="comparison-table architecture-table">
+              <caption class="sr-only">Model checkpoint, image tower, vision and total parameters, optimizer, and training distinction</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Checkpoint / image tower</th><th scope="col">Vision params</th><th scope="col">Total params</th><th scope="col">Optimizer</th><th scope="col">Training distinction</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noreferrer">CLIP ↗</a></th><td>ViT-B/16 · 224 px</td><td>~86M</td><td>~149M</td><td>Adam + decoupled WD</td><td>Joint image–text training · softmax contrastive loss</td></tr>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2111.07991" target="_blank" rel="noreferrer">LiT ↗</a></th><td>ViT-B/16 + BERT-base · 224 px</td><td>~86M</td><td>~196M <sup>†</sup></td><td>Adam</td><td>Pretrained image tower frozen; text tower tuned</td></tr>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2102.05918" target="_blank" rel="noreferrer">ALIGN ↗</a></th><td>EfficientNet-L2 + BERT-Large · 289 px</td><td>~480M</td><td>~820M <sup>†</sup></td><td>LAMB</td><td>Noisy alt-text pairs · joint training</td></tr>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2303.15389" target="_blank" rel="noreferrer">EVA-CLIP ↗</a></th><td>EVA-02-CLIP-B/16+ · 224 px</td><td>86M</td><td>149M</td><td>LAMB</td><td>Pretrained EVA vision weights · image token masking</td></tr>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2303.15343" target="_blank" rel="noreferrer">SigLIP 1 ↗</a></th><td>ViT-B/16 · 224 px</td><td>~86M</td><td>~200M <sup>‡</sup></td><td>ScalingViT-AdaFactor</td><td>Pairwise sigmoid loss replaces global softmax</td></tr>
+                <tr><th scope="row"><a href="https://arxiv.org/abs/2502.14786" target="_blank" rel="noreferrer">SigLIP 2 ↗</a></th><td>ViT-B/16 · 224 px</td><td>~86M</td><td>~400M <sup>‡</sup></td><td>Adam + decoupled WD</td><td>Sigmoid + captioning, self-distillation and masked prediction</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><sup>†</sup> Approximate backbone sums, excluding small projection heads; the papers do not report exact combined counts for these configurations. <sup>‡</sup> Rounded full checkpoint sizes from the released model cards. Vision counts for ViT-B refer to the backbone, so added pooling or projection layers can make the saved vision tower slightly larger.</p>
+        </section>
+
+        <section aria-labelledby="benchmarks-title">
+          <div class="section-heading">
+            <div><span class="eyebrow">02 / ZERO-SHOT RESULTS</span><h2 id="benchmarks-title">Across benchmarks</h2></div>
+            <span class="table-hint">Scroll table →</span>
+          </div>
+          <p class="benchmark-deck">Classification is top-1 accuracy (%). Retrieval is Recall@1 (%) on the COCO 5K test split. Higher is better. A dash means that result was not reported for the selected checkpoint.</p>
+          <div class="heat-legend" aria-label="Color scale from lower to higher values within each benchmark column">
+            <span>Lower</span><span class="heat-legend-bar" aria-hidden="true"></span><span>Higher</span>
+            <small>Color is relative within each column</small>
+          </div>
+          <div class="comparison-scroll" tabindex="0" role="region" aria-label="Zero-shot benchmark comparison; scroll horizontally to see all columns">
+            <table class="comparison-table benchmarks-table">
+              <caption class="sr-only">Zero-shot ImageNet, ImageNet-V2, ObjectNet, COCO and Flickr30K benchmarks</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">ImageNet</th><th scope="col">ImageNet-V2</th><th scope="col">ObjectNet</th><th scope="col">COCO T→I</th><th scope="col">COCO I→T</th><th scope="col">Flickr T→I</th><th scope="col">Flickr I→T</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">CLIP</th><td>68.3</td><td>61.9</td><td>55.3</td><td>33.1</td><td>52.4</td><td>62.1</td><td>81.9</td></tr>
+                <tr><th scope="row">LiT <sup>1</sup></th><td>66.1</td><td>—</td><td>—</td><td>28.2</td><td>45.3</td><td>—</td><td>—</td></tr>
+                <tr><th scope="row">ALIGN <sup>2</sup></th><td>76.4</td><td>70.1</td><td>—</td><td>45.6</td><td>58.6</td><td>75.7</td><td>88.6</td></tr>
+                <tr><th scope="row">EVA-CLIP</th><td>74.7</td><td>67.0</td><td>62.3</td><td>42.2</td><td>58.7</td><td>71.2</td><td>85.7</td></tr>
+                <tr><th scope="row">SigLIP 1</th><td>76.2</td><td>69.5</td><td>70.7</td><td>47.2</td><td>64.5</td><td>77.9</td><td>89.6</td></tr>
+                <tr><th scope="row">SigLIP 2</th><td>78.2</td><td>71.4</td><td>73.6</td><td>52.1</td><td>68.9</td><td>80.7</td><td>93.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Four B/16 rows come from <a href="https://arxiv.org/pdf/2502.14786#page=5" target="_blank" rel="noreferrer">SigLIP 2, Table 1</a>. <sup>1</sup> LiT uses the CC12M / 200M examples B/16 + BERT-base run in its <a href="https://arxiv.org/pdf/2111.07991#page=26" target="_blank" rel="noreferrer">supplementary configuration table</a>. <sup>2</sup> ALIGN uses its main EfficientNet-L2 configuration, with retrieval in <a href="https://arxiv.org/pdf/2102.05918#page=5" target="_blank" rel="noreferrer">Table 1</a> and classification in <a href="https://arxiv.org/pdf/2102.05918#page=5" target="_blank" rel="noreferrer">Table 4</a>. Flickr30K uses its 1K test split. The LiT and ALIGN rows use their own paper protocols.</p>
+        </section>
+
+        <aside class="source-note" aria-label="Parameter sources"><strong>Parameter sources.</strong> <a href="https://arxiv.org/pdf/2303.15389#page=5" target="_blank" rel="noreferrer">EVA-CLIP architecture table</a> · <a href="https://arxiv.org/pdf/1911.04252" target="_blank" rel="noreferrer">EfficientNet-L2 backbone</a> · <a href="https://huggingface.co/google/siglip-base-patch16-224" target="_blank" rel="noreferrer">SigLIP model card</a> · <a href="https://huggingface.co/google/siglip2-base-patch16-224" target="_blank" rel="noreferrer">SigLIP 2 model card</a></aside>
+      </div>
+      <footer class="page-footer">Read &amp; keep · checkpoint comparison</footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+.comparison-content { padding: 28px 32px 12px; }
+.comparison-intro { max-width: 880px; margin: 0 0 34px; padding: 16px 20px; border-left: 3px solid var(--warm); background: #fbfaf7; color: var(--ink); font-size: 14px; line-height: 1.62; }
+.comparison-intro p { margin: 0; }
+.comparison-content section { margin-bottom: 38px; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 12px; }
+.eyebrow { color: var(--warm); font-size: 10px; font-weight: 750; letter-spacing: .15em; }
+.section-heading h2 { margin: 5px 0 0; font: 400 clamp(25px, 3vw, 34px)/1.1 var(--display); letter-spacing: -.04em; }
+.table-hint { padding-bottom: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.comparison-scroll { overflow-x: auto; border: 1px solid var(--line-dark); border-radius: 11px; box-shadow: 0 5px 18px rgba(41, 61, 77, .05); scrollbar-color: #bbc4bb transparent; }
+.comparison-scroll:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
+.comparison-table { width: 100%; min-width: 1000px; border-collapse: separate; border-spacing: 0; table-layout: auto; font-variant-numeric: tabular-nums; }
+.comparison-table th, .comparison-table td { min-width: 96px; padding: 14px 15px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.45; vertical-align: middle; }
+.comparison-table tr > :last-child { border-right: 0; }
+.comparison-table tbody tr:last-child > * { border-bottom: 0; }
+.comparison-table thead th { position: static; background: #f8f9f7; color: #59675d; font-size: 10px; }
+.comparison-table tbody th { position: sticky; left: 0; z-index: 1; min-width: 112px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 700; text-align: left; white-space: nowrap; }
+.comparison-table tbody tr:hover th, .comparison-table tbody tr:hover td { background: var(--blue-soft); }
+.comparison-table a { color: var(--blue); text-decoration: none; }
+.comparison-table a:hover, .table-note a:hover, .source-note a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.architecture-table { min-width: 1060px; }
+.architecture-table td:last-child { min-width: 290px; }
+.architecture-table td:nth-child(2) { min-width: 220px; }
+.architecture-table td:nth-child(5) { min-width: 180px; }
+.benchmarks-table { min-width: 940px; }
+.benchmarks-table td { text-align: center; }
+.benchmark-deck { margin: 0 0 14px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.heat-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0 0 13px; color: var(--muted); font-size: 11px; }
+.heat-legend-bar { display: inline-block; width: 120px; height: 12px; border: 1px solid #dddcd2; border-radius: 999px; background: linear-gradient(90deg, #f9e8e3, #f7efe4, #f0f2e9, #d9ecdf); }
+.heat-legend small { margin-left: 8px; font-size: 11px; }
+.benchmarks-table tbody tr td[data-heat="1"] { background: #f9e8e3; }
+.benchmarks-table tbody tr td[data-heat="2"] { background: #f9ede4; }
+.benchmarks-table tbody tr td[data-heat="3"] { background: #f7f1e7; }
+.benchmarks-table tbody tr td[data-heat="4"] { background: #eff2e9; }
+.benchmarks-table tbody tr td[data-heat="5"] { background: #e4efe5; }
+.benchmarks-table tbody tr td[data-heat="6"] { background: #d9ecdf; color: #255d45; font-weight: 700; }
+.benchmarks-table tbody tr td:not([data-heat]) { color: #929a92; }
+.table-note { max-width: 110ch; margin: 11px 2px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.table-note a, .source-note a { color: var(--blue); text-decoration: none; }
+.source-note { margin: 4px 0 30px; padding: 15px 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; line-height: 1.8; }
+.source-note strong { color: var(--ink); }
+@media (max-width: 700px) {
+  .comparison-content { padding: 24px 18px 5px; }
+  .comparison-intro { padding: 14px 16px; font-size: 13px; }
+  .comparison-table th, .comparison-table td { padding: 12px; }
+  .comparison-content section { margin-bottom: 32px; }
+  .heat-legend small { flex-basis: 100%; margin-left: 0; }
+}
